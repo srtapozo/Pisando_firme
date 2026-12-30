@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>[hidden]{display:none!important}</style>
+<title>Pisando firme</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8c4a67">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<meta name="apple-mobile-web-app-title" content="Pisando firme">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbeee9;--card:#fffdfb;--ink:#43303a;--soft:#7d6570;--line:#efd6d0;--main:#8c4a67;--on:#fff;--late:#c23552;--today:#a86500;--club:#2f7a57;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1c21;--card:#17292f;--ink:#e6f1f0;--soft:#9db5b9;--line:#2b444b;--main:#5cc7c2;--on:#082022;--late:#ff8499;--today:#f0b450;--club:#b5da7c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1c21;--card:#17292f;--ink:#e6f1f0;--soft:#9db5b9;--line:#2b444b;--main:#5cc7c2;--on:#082022;--late:#ff8499;--today:#f0b450;--club:#b5da7c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;max-width:1200px;margin:auto;padding:16px}
+.wrap.closed{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:760px){.wrap,.wrap.closed{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:1.5rem;margin:0 0 10px}h2{font-size:1.15rem;margin:18px 0 8px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+button{cursor:pointer}.pri,nav .on{background:var(--main);color:var(--on);border-color:var(--main)}
+#q{width:100%;font-size:1.15rem}nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.item{background:var(--card);border-left:5px solid var(--line);border-radius:6px;padding:10px 12px;margin:6px 0}
+.late{border-left-color:var(--late)}.hoy{border-left-color:var(--today)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.txt{white-space:pre-wrap;margin-top:6px}small{color:var(--soft)}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.day{padding:6px 2px;min-height:68px;display:flex;flex-direction:column;align-items:center}
+.day.sel{outline:3px solid var(--main)}.day.off{opacity:.55}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--main);display:inline-block;margin:1px}
+.dot.late{background:var(--late)}.dot.info{background:none;border:2px solid var(--main)}.dot.club{background:var(--club);border-color:var(--club)}
+.filtros{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}.filtros .trabajo,.v.trabajo{background:var(--main);color:var(--on);border-color:var(--main)}.filtros .club,.v.club{background:var(--club);color:var(--on);border-color:var(--club)}
+.vgrid{display:grid;grid-template-columns:2.6rem repeat(5,minmax(0,1fr));gap:5px;max-width:560px}.vgrid>b{align-self:center}.v{min-height:58px;padding:4px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}.v small{font-size:.78rem}.v.trabajo small,.v.club small{color:inherit}.v.trabajo.club{background:linear-gradient(135deg,var(--main) 50%,var(--club) 50%);border-color:var(--ink)}.v.sel{outline:3px solid var(--today)}.v.off{opacity:.45}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--card)}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(520px,94vw)}
+dialog label{display:block;margin:8px 0}dialog label>*{display:block;width:100%}
+h1{font:700 2.2rem/1.1 "Baloo 2",system-ui,sans-serif;color:var(--main)}h1 small{display:block;font:400 .95rem "Atkinson Hyperlegible",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='%23b5728a' fill-opacity='.14'%3E%3Cg transform='translate(30 30) rotate(-20)'%3E%3Cellipse cy='10' rx='8' ry='13'/%3E%3Ccircle cx='-7' cy='-7' r='3.5'/%3E%3Ccircle cy='-9' r='3'/%3E%3Ccircle cx='6' cy='-7' r='2.5'/%3E%3C/g%3E%3Cg transform='translate(100 90) rotate(20)'%3E%3Cellipse cy='10' rx='8' ry='13'/%3E%3Ccircle cx='7' cy='-7' r='3.5'/%3E%3Ccircle cy='-9' r='3'/%3E%3Ccircle cx='-6' cy='-7' r='2.5'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 90% 8%,rgba(255,190,120,.45),transparent 22%),radial-gradient(120% 45% at 10% 108%,rgba(120,165,130,.4) 60%,transparent 61%),radial-gradient(120% 40% at 95% 110%,rgba(150,185,140,.35) 60%,transparent 61%)}
+summary{cursor:pointer;padding:9px 0;list-style-position:inside}.duda{color:var(--today);white-space:nowrap}td:nth-child(2),td:nth-child(3){white-space:nowrap}@media(max-width:600px){td,th{padding:8px 5px;font-size:.95rem}td button{padding:7px 8px}}details[open]>summary{margin-bottom:4px}.hit{color:var(--soft);font-size:.92rem}details[open]+.hit{display:none}
+button,input,select,textarea{border-radius:14px}.item{border-radius:14px;box-shadow:0 2px 8px rgba(140,74,103,.1)}
+</style>
+</head><body>
+<div class="wrap" id="wrap">
+<main><h1>Pisando firme<small>Guía de clínica</small></h1>
+<input id="q" type="search" placeholder="Buscar en todo: autoclave, uña, plantillas…" aria-label="Buscar">
+<nav id="nav"></nav><div id="estado"><small>Cargando tus datos…</small></div><div id="view"></div></main>
+<aside id="side"></aside>
+</div>
+<dialog id="dlg"></dialog>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>new Date(s+'T12:00'),add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const nice=s=>day(s).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+const FEST='2027-01-01 2027-01-06 2027-03-19 2027-03-25 2027-03-26 2027-05-01 2027-05-15 2027-08-16 2027-10-12 2027-11-01 2027-11-09 2027-12-06 2027-12-08 2027-12-25';
+const TABS={hoy:'Hoy',rev:'Revisar',proto:'Protocolos',cir:'Cirugías',prod:'Productos',papel:'Burocracia Sanidad',precio:'Precios',conta:'Contactos y clínicas',ajustes:'Ajustes'};
+const F=(k,l,t)=>({k,l,t});
+const CATS={trabajo:'Viernes trabajo',club:'Viernes club'},filt=new Set();
+const FORMS={
+conta:[F('t','Nombre (clínica, persona o empresa)'),F('tel','Teléfono'),F('dir','Dirección o correo'),F('h','Horario'),F('n','Para qué se le llama, notas','area')],
+aviso:[F('t','Qué hay que hacer'),F('fecha','Fecha (o desde cuándo, si se repite)','date'),F('rep','Se repite',{no:'No',sem:'Cada semana',mes:'Cada mes, el día…',lab:'Cada mes, primer laborable desde el día…',nth:'Cada mes, el mismo día de la semana (p. ej., el tercer viernes)',tri:'Cada 3 meses',ano:'Cada año'}),F('dia','Día del mes (solo opciones mensuales)','number'),F('tipo','Tipo',{tarea:'Tarea: se marca como hecha',info:'Informativo: no se queda atrasado'}),F('cat','Filtro del calendario',{'':'Ninguno',...CATS}),F('n','Notas (sin nombres de pacientes)','area')],
+proto:[F('t','Título'),F('n','Pasos','area')],
+cir:[F('t','Cirugía'),F('n','Material y productos (uno por línea)','area'),F('x','Preparación y después','area')],
+prod:[F('t','Producto'),F('d','Dónde está'),F('m','Mínimo que debe haber'),F('n','Proveedor, caducidad, notas','area')],
+rev:[F('t','Qué hay que aclarar'),F('n','Detalle','area')],
+papel:[F('t','Papel o proceso'),F('c','Cada cuánto'),F('d','Dónde está'),F('n','Qué revisar','area')],
+precio:[F('t','Servicio'),F('a','Precio clínica 1'),F('b','Precio clínica 2'),F('n','Notas','area')]};
+let items=[],tab='hoy',sel=iso(new Date()),start=new Date(),ready=false,open=true;
+const cfg=()=>items.find(i=>i.id==='cfg')||{id:'cfg',k:'cfg',c1:'Clínica 1',c2:'Clínica 2',fest:FEST};
+const of=k=>items.filter(i=>i.k===k).sort((a,b)=>String(a.t).localeCompare(b.t,'es'));
+function workday(y,m,n){let d=new Date(y,m,n,12);const f=cfg().fest;while(d.getDay()%6===0||f.includes(iso(d)))d=add(d,1);return iso(d)}
+function occurs(a,s){const d=day(s);if(a.rep==='no')return s===a.fecha;
+ const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),n=+a.dia||1;
+ if(s<a.fecha)return false;
+ if(a.rep==='sem')return d.getDay()===day(a.fecha).getDay();
+ if(a.rep==='mes')return d.getDate()===Math.min(n,last);
+ if(a.rep==='lab')return [0,-1].some(o=>workday(d.getFullYear(),d.getMonth()+o,n)===s);
+ if(a.rep==='nth'){const f=day(a.fecha);return d.getDay()===f.getDay()&&Math.ceil(d.getDate()/7)===Math.ceil(f.getDate()/7)}
+ if(a.rep==='tri'){const f=day(a.fecha);return d.getDate()===Math.min(f.getDate(),last)&&((d.getFullYear()-f.getFullYear())*12+d.getMonth()-f.getMonth())%3===0}
+ return s.slice(5)===a.fecha.slice(5)}
+const done=(a,s)=>(a.done||[]).includes(s);
+function pending(){const t=iso(new Date()),out=[];for(const a of of('aviso')){
+ if(a.tipo==='info'){if(occurs(a,t)&&!done(a,t))out.push([a,t])}
+ else if(a.rep==='no'){if(a.fecha<=t&&!done(a,a.fecha))out.push([a,a.fecha])}
+ else for(let i=a.rep==='tri'?90:62;i>=0;i--){const s=iso(add(new Date(),-i));if(occurs(a,s)&&!done(a,s))out.push([a,s])}}
+ return out.sort((x,y)=>x[1].localeCompare(y[1]))}
+const btn=(act,label,id,s,c)=>`<button class="${c||''}" data-act="${act}" data-id="${esc(id)}" data-s="${s||''}">${label}</button>`;
+const abiertas=new Set();
+document.addEventListener('toggle',e=>{const id=e.target.dataset?.ficha;if(id)abiertas[e.target.open?'add':'delete'](id)},true);
+function larga(i,extra,q){const t=[i.n,i.x].filter(Boolean).join('\n\n'),hit=q?t.split('\n').filter(l=>norm(l).includes(q)).slice(0,3):[];
+ return `<div class="item"><details data-ficha="${esc(i.id)}" ${abiertas.has(i.id)?'open':''}><summary><b>${esc(i.t)}</b>${t.includes('[¿?]')?' <small class="duda">Con dudas</small>':''}</summary><div class="row"><small>${esc(extra)}</small><span>${i.k==='rev'?btn('fixed','Resuelto',i.id)+' ':''}${btn('edit','Editar',i.id)}</span></div><div class="txt">${esc(t)}</div></details>${hit.length?`<div class="txt hit">${esc(hit.join('\n'))}</div>`:''}</div>`}
+function card(i,q){const extra=[i.tel&&'Teléfono: '+i.tel,i.dir,i.h&&'Horario: '+i.h,i.d&&'Dónde: '+i.d,i.m&&'Mínimo: '+i.m,i.c&&'Cada: '+i.c].filter(Boolean).join('. ');
+ if(String(i.n||'').length+String(i.x||'').length>300)return larga(i,extra,q);
+ return `<div class="item"><div class="row"><b>${esc(i.t)}</b><span>${i.k==='rev'?btn('fixed','Resuelto',i.id)+' ':''}${btn('edit','Editar',i.id)}</span></div><small>${esc(extra)}</small>${i.n?`<div class="txt">${esc(i.n)}</div>`:''}${i.x?`<div class="txt">${esc(i.x)}</div>`:''}</div>`}
+function agenda(a,s){const t=iso(new Date()),d=done(a,s),info=a.tipo==='info';return `<div class="item ${!d&&s<t&&!info?'late':!d&&s===t?'hoy':''}"><div class="row"><span>${d?'✓ ':''}<b>${esc(a.t)}</b></span><span>${info&&!d?'':btn('done',d?'Deshacer':'Hecho',a.id,s)+' '}${btn('edit','Editar',a.id)}</span></div><div class="txt">${esc(a.n)}</div></div>`}
+function prices(list){const c=cfg();return `<div class="scroll"><table><tr><th>Servicio</th><th>${esc(c.c1)}</th><th>${esc(c.c2)}</th><th></th></tr>${list.map(i=>`<tr><td>${esc(i.t)}<br><small>${esc(i.n)}</small></td><td>${esc(i.a)}</td><td>${esc(i.b)}</td><td>${btn('edit','Editar',i.id)}</td></tr>`).join('')}</table></div>`}
+function viernes(){const now=new Date(),t=iso(now);let h='<div class="vgrid">';
+ for(let m=0;m<8;m++){const d0=new Date(now.getFullYear(),now.getMonth()+m,1,12),l=[];
+  for(let d=d0;d.getMonth()===d0.getMonth();d=add(d,1))if(d.getDay()===5)l.push(iso(d));
+  if(!l.some(s=>s>=t))continue;
+  h+=`<b>${d0.toLocaleDateString('es-ES',{month:'short'})}</b>`+l.map(s=>{const c=Object.keys(CATS).filter(k=>filt.has(k)&&of('aviso').some(a=>a.cat===k&&occurs(a,s))),f=cfg().fest.includes(s);
+   return `<button class="v ${c.join(' ')} ${s===sel?'sel':''} ${s<t?'off':''}" data-act="day" data-s="${s}"><b>${+s.slice(8)}</b>${c.map(k=>`<small>${k}</small>`).join('')}${f?'<small>festivo</small>':''}</button>`}).join('')+'<span></span>'.repeat(5-l.length)}
+ return h+'</div>'}
+const hello=()=>`<div class="item"><h2>Primera vez</h2><p>Crea tu espacio aquí y usa el código que te dé en tus otros dispositivos.</p><p>${btn('begin','Empezar','','','pri')}</p></div><div class="item"><h2>Ya la uso en otro dispositivo</h2><p><label>Tu código (en el otro, en Ajustes)<input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" style="display:block;width:100%;margin-top:6px"></label></p><p>${btn('join','Conectar','','','pri')}</p><p id="nota" role="status"></p></div>`;
+function view(){if(!st.code){$('#view').innerHTML=hello();return}const q=norm($('#q').value.trim());let h='';
+ if(q){const hit=items.filter(i=>i.k!=='cfg'&&norm([i.t,i.n,i.x,i.d,i.c,i.tel,i.dir,i.h].join(' ')).includes(q));
+  h=hit.length?hit.map(i=>`<small>${TABS[i.k]||'Agenda'}</small>`+(i.k==='precio'?prices([i]):card(i,q))).join(''):'<p>No hay nada con esa palabra. Prueba con otra o añádelo en su apartado.</p>'}
+ else if(tab==='hoy'){const t=iso(new Date()),p=pending();
+  const ver=filt.size>0;
+  h='<div class="filtros">'+btn('cat','Todo','','',ver?'':'pri')+Object.entries(CATS).map(([k,v])=>btn('cat',v,k,'',filt.has(k)?k:'')).join('')+'</div>';
+  if(ver)h+='<h2>Mis viernes</h2>'+viernes()+'<p><small>'+(filt.has('trabajo')?'Las mañanas de los viernes las trabajas siempre. Aquí salen las tardes seguras; las que no están marcadas quedan por cuadrar. ':'')+'Toca un viernes para ver qué tienes o apuntar algo.</small></p>';
+  else{h+='<div class="row"><h2>Horizonte</h2><span>'+btn('move','Antes','-14')+' '+btn('today','Hoy','')+' '+btn('move','Después','14')+' <input type="date" id="jump" aria-label="Ir a fecha" value="'+sel+'"></span></div><div class="strip">';
+  for(let n=0;n<14;n++){const d=add(start,n),s=iso(d),l=of('aviso').filter(a=>occurs(a,s));
+   h+=`<button class="day ${s===sel?'sel':''} ${d.getDay()%6===0||cfg().fest.includes(s)?'off':''}" data-act="day" data-s="${s}"><small>${d.toLocaleDateString('es-ES',{weekday:'short'})}</small><b>${d.getDate()}</b><span>${l.map(a=>`<i class="dot ${a.tipo==='info'?'info '+(CATS[a.cat]?a.cat:''):s<t&&!done(a,s)?'late':''}"></i>`).join('')}</span></button>`}
+  h+='</div>'}
+  if(ver&&day(sel).getDay()!==5)h+='';else{
+  const list=of('aviso').filter(a=>occurs(a,sel)).map(a=>agenda(a,sel)).join('');
+  h+=`<div class="row"><h2>Agenda del ${nice(sel)}</h2>${btn('new','Apuntar algo','aviso','','pri')}</div>${list||'<p>Nada apuntado para este día.</p>'}`;
+  const old=p.filter(x=>x[1]<t);if(!ver&&sel===t&&old.length)h+='<h2>Atrasado</h2>'+old.map(x=>`<small>${nice(x[1])}</small>`+agenda(...x)).join('')}}
+ else if(tab==='ajustes'){const c=cfg();h=`<h2>Ajustes</h2><div class="item"><b>Tu código</b><p style="font-size:1.25rem;font-weight:700">${show?esc(pretty(st.code)):'••••-••••-••••-••••'}</p><p>${btn('show',show?'Ocultar':'Ver código','')} ${btn('copy','Copiar','')}</p><small>Escríbelo en tus otros dispositivos para ver lo mismo. Guárdalo en un sitio seguro: quien lo tenga ve tus datos, y si lo pierdes no se puede recuperar.</small></div><p>${btn('edit','Nombres de las clínicas y festivos','cfg')}</p><p>${btn('backup','Descargar copia de seguridad','','','pri')}</p><p><label>Recuperar desde una copia: <input type="file" id="rest" accept=".json"></label></p><p id="copia" role="status">${esc(say.m)}</p><p>${btn('leave',leaving?'Pulsa otra vez para quitarla de aquí':'Quitar de este dispositivo','')}</p><small>Borra tus datos de este navegador. En los demás dispositivos siguen igual.</small>`}
+ else{const l=of(tab);h=`<div class="row"><h2>${TABS[tab]}</h2>${btn('new','Añadir',tab,'','pri')}</div>`+(tab==='rev'&&l.length?'<p><small>Dudas de los protocolos y de tus apuntes. En las fichas están marcadas con [¿?]. Cuando aclares una, corrige la ficha y pulsa «Resuelto».</small></p>':'')+(!l.length?'<p>Aún no hay nada. Pulsa «Añadir» y pega o escribe el primero.</p>':tab==='precio'?prices(l):l.map(i=>card(i)).join(''))}
+ $('#view').innerHTML=h}
+function side(){const p=pending(),now=Date.now(),vis=p.filter(x=>!(x[0].snooze>now));
+ document.title=(vis.length?`(${vis.length}) `:'')+'Pisando firme';
+ $('#wrap').classList.toggle('closed',!open);
+ $('#side').innerHTML=btn('side',`Avisos (${vis.length})`,'')+(open?(vis.map(([a,s])=>`<div class="item ${s<iso(new Date())?'late':'hoy'}"><b>${esc(a.t)}</b><br><small>${nice(s)}</small><div>${btn('done',a.tipo==='info'?'Visto':'Hecho',a.id,s)} ${btn('later','En 1 hora',a.id)} ${btn('tom','Mañana',a.id)}</div></div>`).join('')||'<p><small>No hay avisos ahora.</small></p>'):'')}
+function render(){$('#q').hidden=$('#side').hidden=!st.code;$('#nav').innerHTML=!st.code?'':Object.entries(TABS).map(([k,v])=>btn('tab',k==='rev'&&of(k).length?v+' ('+of(k).length+')':v,k,'',k===tab?'on':'')).join('');view();side()}
+// Todo se guarda primero en este dispositivo y luego se sube cifrado con tu codigo: el servidor no puede leerlo.
+const KEY='pisando-firme',SERVER=window.__SERVIDOR||'https://agenda-tdah.pozocomunicacion.workers.dev';
+const fresh=()=>({code:'',seq:0,last:0,items:{},dirty:{}});let st=fresh();
+function read(){try{st={...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){st=fresh()}build()}
+function build(){items=Object.entries(st.items).filter(([,x])=>x.r).map(([id,x])=>({...x.r,id}));ready=!!st.code}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(st));return true}catch(e){status('Este navegador no deja guardar. Descarga una copia en Ajustes.');return false}}
+const status=m=>{$('#estado').innerHTML=m?'<small>'+esc(m)+'</small>':''};
+function put(id,r){st.items[id]={u:Math.max(Date.now(),(st.items[id]?.u||0)+1),r};st.dirty[id]=1;build();const ok=persist();render();if(ok)sync()}
+async function save(o){const {id,...data}=o;put(id,data)}
+const ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',clean=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'');
+function newCode(){let c='';while(c.length<16)for(const b of crypto.getRandomValues(new Uint8Array(32)))if(b<248&&c.length<16)c+=ABC[b%31];return c}
+const pretty=c=>c.match(/.{1,4}/g).join('-');
+const cache={};
+async function keys(code){if(cache[code])return cache[code];const te=new TextEncoder(),k=await crypto.subtle.importKey('raw',te.encode(code),'PBKDF2',false,['deriveBits']);
+ const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-512',salt:te.encode('pisando-firme'),iterations:210000},k,512));
+ return cache[code]={space:'pisando:'+[...b.slice(0,32)].map(x=>x.toString(16).padStart(2,'0')).join(''),key:await crypto.subtle.importKey('raw',b.slice(32),'AES-GCM',false,['encrypt','decrypt'])}}
+async function lock(key,o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o))));let t='';for(const x of [...iv,...c])t+=String.fromCharCode(x);return{e:btoa(t)}}
+async function unlock(key,r){const b=Uint8Array.from(atob(r.e),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))))}
+async function post(space,since,changes){const body=JSON.stringify({space,since,changes}),r=await fetch(SERVER+'/api/sync',{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:body.length<6e4});if(!r.ok)throw Error(r.status);return r.json()}
+let busy=false,again=false;
+async function sync(){if(!st.code)return;if(busy){again=true;return}busy=true;const code=st.code;let changed=false;
+ try{const {space,key}=await keys(code);
+  for(;;){const ids=Object.keys(st.dirty).slice(0,25),sent=ids.map(id=>({id,...st.items[id]}));
+   const data=await post(space,st.seq,await Promise.all(sent.map(async x=>({c:'pisando',id:x.id,u:x.u,r:x.r&&await lock(key,x.r)}))));
+   const got=[];for(const x of data.records||[])if(x.c==='pisando'&&!(st.items[x.id]?.u>=x.u))got.push([x.id,{u:x.u,r:x.r&&await unlock(key,x.r)}]);
+   if(st.code!==code)return;
+   for(const [id,x] of got)if(!(st.items[id]?.u>=x.u)){st.items[id]=x;delete st.dirty[id];changed=true}
+   for(const x of sent)if(st.items[x.id]?.u===x.u)delete st.dirty[x.id];
+   st.seq=data.seq;st.last=Date.now();persist();
+   if(!Object.keys(st.dirty).length)break}
+  status('Sincronizado a las '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}))}
+ catch(e){const n=Object.keys(st.dirty).length;status(n?'Sin conexión. Guardado aquí; se subirá solo.':'Sin conexión. Ves lo último que se guardó aquí.')}
+ finally{busy=false;if(changed){build();if($('#dlg').open)side();else render()}if(again){again=false;sync()}}}
+async function begin(){st=fresh();st.code=newCode();const {id,...c}=cfg();st.items.cfg={u:Date.now(),r:c};st.dirty.cfg=1;build();if(!persist())return;try{navigator.storage?.persist?.()}catch(e){}tab='ajustes';show=true;render();sync()}
+async function join(){const code=clean($('#code').value),m=$('#nota');if(code.length!==16){m.textContent='El código tiene 16 letras y números.';return}
+ m.textContent='Buscando tus datos…';
+ try{const d=await post((await keys(code)).space,0,[]);if(!(d.records||[]).length){m.textContent='No encuentro nada con ese código. Revísalo letra a letra.';return}
+  st=fresh();st.code=code;build();if(!persist())return;try{navigator.storage?.persist?.()}catch(e){}tab='hoy';render();sync()}
+ catch(e){m.textContent='No he podido conectar. Mira si tienes internet y vuelve a intentarlo.'}}
+let show=false,leaving=false;
+function edit(o){const d=$('#dlg'),fields=o.id==='cfg'?[F('c1','Nombre clínica 1'),F('c2','Nombre clínica 2'),F('fest','Festivos (AAAA-MM-DD separados por espacios)','area')]:FORMS[o.k];
+ d.innerHTML=fields.map(f=>{const v=esc(o[f.k]);return `<label>${o.k==='precio'&&f.k in{a:1,b:1}?'Precio en '+esc(cfg()[f.k==='a'?'c1':'c2']):f.l}${f.t==='area'?`<textarea name="${f.k}" rows="${Math.min(18,Math.max(6,v.split('\n').length+1))}">${v}</textarea>`:typeof f.t==='object'?`<select name="${f.k}">${Object.entries(f.t).map(([k,l])=>`<option value="${k}" ${o[f.k]===k?'selected':''}>${l}</option>`).join('')}</select>`:`<input name="${f.k}" type="${f.t||'text'}" value="${v}">`}</label>`}).join('')+'<div class="row"><button id="del">Borrar</button><span><button id="no">Cancelar</button> <button id="ok" class="pri">Guardar</button></span></div>';
+ d.showModal();
+ $('#no').onclick=()=>d.close();
+ $('#ok').onclick=()=>{const n={...o};d.querySelectorAll('[name]').forEach(e=>n[e.name]=e.value);if(n.k==='aviso'&&!n.fecha)n.fecha=iso(new Date());if(n.id!=='cfg'&&!n.t.trim())return d.querySelector('[name=t]').focus();d.close();save(n)};
+ const del=$('#del');del.hidden=o.id==='cfg';del.onclick=async()=>{if(del.textContent==='Borrar'){del.textContent='Pulsa otra vez para borrar';return}d.close();quitar(o.id)}}
+function quitar(id){put(id,null)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const {act,id,s}=b.dataset,a=items.find(i=>i.id===id);
+ if(act==='tab'){tab=id;say.m='';show=leaving=false;$('#q').value=''}
+ if(act==='side')open=!open;
+ if(act==='begin')return begin();
+ if(act==='join')return join();
+ if(act==='show')show=!show;
+ if(act==='copy')return navigator.clipboard.writeText(pretty(st.code)).then(()=>say('Código copiado.')).catch(()=>{show=true;say('No se ha podido copiar. Apúntalo a mano.');render()});
+ if(act==='leave'){if(Object.keys(st.dirty).length){say('Aún hay cosas sin subir. Conéctate a internet y espera a que ponga «Sincronizado».');return sync()}if(leaving){try{localStorage.removeItem(KEY)}catch(e){}st=fresh();build();tab='hoy';show=leaving=false;status('')}else leaving=true}
+ if(act==='backup')return backup();
+ if(act==='day')sel=s;
+ if(act==='cat'){if(!id)filt.clear();else if(!filt.delete(id))filt.add(id)}
+ if(act==='move')start=add(start,+id);
+ if(act==='today'){start=new Date();sel=iso(start)}
+ if(!ready&&['new','edit','fixed','done','later','tom'].includes(act))return;
+ if(act==='new')return edit({id:'i'+Date.now().toString(36),k:id,t:'',fecha:sel,rep:'no',...(id==='aviso'&&tab==='hoy'&&filt.size===1?{cat:[...filt][0],tipo:'info',t:filt.has('trabajo')?'Trabajas el viernes por la tarde':'Club de lectura'}:{})});
+ if(act==='edit')return edit(a||cfg());
+ if(act==='fixed'){if(b.dataset.ok)return quitar(id);b.dataset.ok=1;b.textContent='Pulsa otra vez y se quita';return}
+ if(act==='done')return save({...a,done:done(a,s)?a.done.filter(x=>x!==s):[...(a.done||[]),s].slice(-100)});
+ if(act==='later')return save({...a,snooze:Date.now()+36e5});
+ if(act==='tom')return save({...a,snooze:add(new Date(),1).setHours(7,0,0,0)});
+ render()});
+$('#q').oninput=view;
+const say=m=>{say.m=m;const e=$('#copia');if(e)e.textContent=m};
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items)],{type:'application/json'}));a.download='pisando-firme-'+iso(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);say('Copia preparada. Mira en tu carpeta de descargas.')}
+document.addEventListener('change',async e=>{if(e.target.id!=='rest'||!ready||!e.target.files[0])return;
+ try{const l=JSON.parse(await e.target.files[0].text()).filter(o=>o&&o.id&&(FORMS[o.k]||o.id==='cfg'));
+ for(const o of l)await save(o);say('Recuperados '+l.length+' elementos.')}catch(x){say('Ese archivo no es una copia válida.')}});
+document.addEventListener('change',e=>{if(e.target.id==='jump'&&e.target.value){sel=e.target.value;start=day(sel);view()}});
+setInterval(()=>{if(!$('#dlg').open&&!$('#q').value){side();if(tab==='hoy')view()}},60000);
+window.addEventListener('storage',e=>{if(e.key===KEY){read();if(!$('#dlg').open)render()}});
+window.addEventListener('online',sync);
+$('#dlg').addEventListener('close',render);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden||Object.keys(st.dirty).length)sync()});
+setInterval(()=>{if(!document.hidden)sync()},30000);
+$('#estado').textContent='';read();render();sync();
+</script>
+</body></html>
