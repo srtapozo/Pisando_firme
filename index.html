@@ -103,6 +103,7 @@ button,input,select,textarea{border-radius:14px}.item{border-radius:14px;box-sha
 #dlg .tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}#dlg .tags label{display:flex;gap:7px;align-items:center;margin:0;border:1px solid var(--c);color:var(--c);border-radius:99px;padding:7px 12px;font-weight:700;cursor:pointer}#dlg .tags input{width:19px;height:19px;margin:0;flex:none;accent-color:var(--c)}
 .et{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);min-height:50px}.et>:first-child{flex:1;min-width:0}#dlg .et label{display:flex;gap:10px;align-items:center;margin:0;padding:8px 0;cursor:pointer}#dlg .et label input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--main)}
 .recs{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.rec{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:6px 0}.rec>span:first-child{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.rec .fecha{color:var(--late);font-weight:700}
+#bloc{display:block;width:100%;margin:8px 0 4px;resize:vertical}
 </style>
 </head><body>
 <div class="wrap" id="wrap">
@@ -172,8 +173,8 @@ function viernes(){const now=new Date(),t=iso(now);let h='<div class="vgrid">';
    return `<button class="v ${c.join(' ')} ${s===sel?'sel':''} ${s<t?'off':''}" data-act="day" data-s="${s}"><b>${+s.slice(8)}</b>${c.map(k=>`<small>${k}</small>`).join('')}${f?'<small>festivo</small>':''}</button>`}).join('')+'<span></span>'.repeat(5-l.length)}
  return h+'</div>'}
 const hello=()=>`<div class="item"><h2>Primera vez</h2><p>Crea tu espacio aquí y usa el código que te dé en tus otros dispositivos.</p><p>${btn('begin','Empezar','','','pri')}</p></div><div class="item"><h2>Ya la uso en otro dispositivo</h2><p><label>Tu código (en el otro, en Ajustes)<input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" style="display:block;width:100%;margin-top:6px"></label></p><p>${btn('join','Conectar','','','pri')}</p><p id="nota" role="status"></p></div>`;
-function view(){if(!st.code){$('#view').innerHTML=hello();return}const q=norm($('#q').value.trim());let h='';
- if(q){const hit=items.filter(i=>!['cfg','cfgchk','chk','ord','curso','guias','mes','cfgmes','paso','etq'].includes(i.k)&&norm([i.t,i.n,i.x,i.d,i.c,i.tel,i.dir,i.h].join(' ')).includes(q));
+function view(){if(tab==='ajustes'&&document.activeElement?.id==='bloc')return;if(!st.code){$('#view').innerHTML=hello();return}const q=norm($('#q').value.trim());let h='';
+ if(q){const hit=items.filter(i=>!['cfg','cfgchk','chk','ord','curso','guias','mes','cfgmes','paso','etq','bloc'].includes(i.k)&&norm([i.t,i.n,i.x,i.d,i.c,i.tel,i.dir,i.h].join(' ')).includes(q));
   h=hit.length?hit.map(i=>`<small>${TABS[i.k]||(i.k==='nota'?'Notas del día':'Agenda')}</small>`+(i.k==='precio'?prices([i]):card(i,q))).join(''):'<p>No hay nada con esa palabra. Prueba con otra o añádelo en su apartado.</p>'}
  else if(tab==='hoy'){const t=iso(new Date()),p=pending();
   const ver=filt.size>0;
@@ -187,7 +188,7 @@ function view(){if(!st.code){$('#view').innerHTML=hello();return}const q=norm($(
   const av=of('aviso'),todo=ordenar('hoy',!ver&&sel===t?p:av.filter(a=>occurs(a,sel)&&!done(a,sel)).map(a=>[a,sel]),x=>x[0].id+'|'+x[1]),vis=todo.filter(x=>vale(x[0]));
   const he=av.flatMap(a=>(a.done||[]).filter(s=>s===sel&&occurs(a,s)||sel===t&&a.dt?.[s]===t).map(s=>[a,s])).filter(x=>vale(x[0]));
   h+=`<div class="row"><h2>${sel===t?'Hoy, ':'Agenda del '}${nice(sel)}</h2>${btn('new','Apuntar algo','aviso','','pri')}</div>${filtro()}`+(vis.length?`${vis.length>1?'<small>Arrastra ⠿ para poner arriba lo que va primero.</small>':''}<div data-lista="hoy">${vis.map(x=>agenda(...x)).join('')}</div>`:he.length?'<p>Todo hecho. Nada más por ahora.</p>':'<p>Nada apuntado para este día.</p>')+ocultas(todo.length-vis.length)+hechas('ha',he.map(x=>agenda(...x)))}}
- else if(tab==='ajustes'){const c=cfg();h=`${btn('tab','‹ Volver','hoy','','volver')}<h2>Ajustes</h2><div class="item"><b>Tu código</b><p style="font-size:1.25rem;font-weight:700">${show?esc(pretty(st.code)):'••••-••••-••••-••••'}</p><p>${btn('show',show?'Ocultar':'Ver código','')} ${btn('copy','Copiar','')}</p><small>Escríbelo en tus otros dispositivos para ver lo mismo. Guárdalo en un sitio seguro: quien lo tenga ve tus datos, y si lo pierdes no se puede recuperar.</small></div><p>${btn('edit','Nombres de las clínicas y festivos','cfg')}</p><p>${btn('backup','Descargar copia de seguridad','','','pri')}</p><p><label>Recuperar desde una copia: <input type="file" id="rest" accept=".json"></label></p><p id="copia" role="status">${esc(say.m)}</p><p>${btn('leave',leaving?'Pulsa otra vez para quitarla de aquí':'Quitar de este dispositivo','')}</p><small>Borra tus datos de este navegador. En los demás dispositivos siguen igual.</small>`}
+ else if(tab==='ajustes'){const c=cfg();h=`${btn('tab','‹ Volver','hoy','','volver')}<h2>Ajustes</h2><div class="item"><label for="bloc"><b>Notas</b></label><textarea id="bloc" rows="8" placeholder="Escribe lo que quieras. Se guarda solo.">${esc(items.find(i=>i.id==='bloc')?.n)}</textarea><small id="blocs" role="status"></small></div><div class="item"><b>Tu código</b><p style="font-size:1.25rem;font-weight:700">${show?esc(pretty(st.code)):'••••-••••-••••-••••'}</p><p>${btn('show',show?'Ocultar':'Ver código','')} ${btn('copy','Copiar','')}</p><small>Escríbelo en tus otros dispositivos para ver lo mismo. Guárdalo en un sitio seguro: quien lo tenga ve tus datos, y si lo pierdes no se puede recuperar.</small></div><p>${btn('edit','Nombres de las clínicas y festivos','cfg')}</p><p>${btn('backup','Descargar copia de seguridad','','','pri')}</p><p><label>Recuperar desde una copia: <input type="file" id="rest" accept=".json"></label></p><p id="copia" role="status">${esc(say.m)}</p><p>${btn('leave',leaving?'Pulsa otra vez para quitarla de aquí':'Quitar de este dispositivo','')}</p><small>Borra tus datos de este navegador. En los demás dispositivos siguen igual.</small>`}
  else{const todo=tab==='rev'?ordenar('rev',of(tab),i=>i.id):of(tab),l=todo;h=`<div class="row"><h2>${TABS[tab]}</h2>${btn('new','Añadir',tab,'','pri')}</div>`+(tab==='rev'&&l.length?'<p><small>Dudas de los protocolos y de tus apuntes. En las fichas están marcadas con [¿?]. Cuando aclares una, corrige la ficha y pulsa «Resuelto».</small></p>':'')+(!l.length?'<p>Aún no hay nada. Pulsa «Añadir» y pega o escribe el primero.</p>':tab==='precio'?prices(l):`<div ${tab==='rev'?'data-lista="rev"':''}>${l.map(i=>card(i)).join('')}</div>`)}
  $('#view').innerHTML=h}
 function side(){notas();const p=ordenar('hoy',pending(),x=>x[0].id+'|'+x[1]),tm=tocan(),now=Date.now(),vis=p.filter(x=>!(x[0].snooze>now));
@@ -277,7 +278,7 @@ $('#q').oninput=view;
 const say=m=>{say.m=m;const e=$('#copia');if(e)e.textContent=m};
 function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items)],{type:'application/json'}));a.download='pisando-firme-'+iso(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);say('Copia preparada. Mira en tu carpeta de descargas.')}
 document.addEventListener('change',async e=>{if(e.target.id!=='rest'||!ready||!e.target.files[0])return;
- try{const l=JSON.parse(await e.target.files[0].text()).filter(o=>o&&o.id&&(FORMS[o.k]||['chk','ord','curso','guias','mes'].includes(o.k)||o.id==='cfg'));
+ try{const l=JSON.parse(await e.target.files[0].text()).filter(o=>o&&o.id&&(FORMS[o.k]||['chk','ord','curso','guias','mes','bloc'].includes(o.k)||o.id==='cfg'));
  for(const o of l)await save(o);say('Recuperados '+l.length+' elementos.')}catch(x){say('Ese archivo no es una copia válida.')}});
 document.addEventListener('change',e=>{if(e.target.id==='jump'&&e.target.value){sel=e.target.value;start=day(sel);view()}});
 let hoyEra=iso(new Date());
@@ -313,6 +314,12 @@ function etqDlg(id){const d=$('#dlg'),it=()=>items.find(i=>i.id===id);abre(()=>{
   alAnadir(t=>{const k=crearEtq(t);if(i&&!m.includes(k))marca([...m,k]);$('#ne')?.focus()});
   d.onchange=e=>{const k=e.target.dataset.tag;if(k)marca(e.target.checked?[...m,k]:m.filter(x=>x!==k))};
   d.onclick=e=>{const b=e.target.closest('button');if(b?.dataset.ed){const x=etqs().find(y=>y.key===b.dataset.ed),{key,...o}=x;luego(()=>edit(o),()=>etqDlg(id))}else if(b?.dataset.qu){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='¿Seguro?'}else quitar('etq-'+b.dataset.qu)}}})}
+
+// ---------- Notas de Ajustes: un solo recuadro. Se guarda sin repintar, para no cortar lo que se escribe ----------
+let blocT=0,blocV=null;
+function guardaBloc(){clearTimeout(blocT);if(blocV===null||!ready)return;const n=blocV;blocV=null;st.items.bloc={u:Math.max(Date.now(),(st.items.bloc?.u||0)+1),r:{k:'bloc',n}};st.dirty.bloc=1;build();if(persist()){if($('#blocs'))$('#blocs').textContent='Guardado';sync()}}
+document.addEventListener('input',e=>{if(e.target.id!=='bloc')return;blocV=e.target.value;$('#blocs').textContent='';clearTimeout(blocT);blocT=setTimeout(guardaBloc,700)});
+document.addEventListener('change',e=>{if(e.target.id==='bloc')guardaBloc()});addEventListener('pagehide',guardaBloc);
 
 // ---------- Recordatorios de Sanidad: son tareas ligadas a un papel (`papel`) ----------
 const REPR={no:'No',mes:'Cada mes',tri:'Cada 3 meses',seis:'Cada 6 meses',ano:'Cada año'},ANT={'':'Solo ese día',1:'1 día antes',3:'3 días antes',7:'Una semana antes',15:'15 días antes',30:'Un mes antes'};
