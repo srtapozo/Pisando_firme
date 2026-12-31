@@ -108,8 +108,8 @@ button,input,select,textarea{border-radius:14px}.item{border-radius:14px;box-sha
 @media(max-width:700px){.precios,.precios tbody{display:block}.precios tr{display:grid;grid-template-columns:minmax(0,1fr) 78px 78px;border-bottom:1px solid var(--line);padding:4px 0}.precios td,.precios th{border:0;overflow-wrap:anywhere}.precios.uno tr{grid-template-columns:minmax(0,1fr) 100px}.precios td{white-space:normal}.precios td.np,.precios td.ac{grid-column:1/-1;width:auto;padding-top:2px}.precios th.np,.precios th.ac{display:none}}
 #bp{width:100%;margin:8px 0 0}.precios tr[hidden]{display:none}#bpn{margin:6px 0 0;font-weight:700}
 .lados{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}.grupo h3{margin:14px 0 6px}
-#postit{display:block;width:100%;height:112px;margin:2px 0 14px;padding:12px 12px 8px;border:0;border-radius:3px 3px 16px 3px;background:linear-gradient(#f7dc7c 0 9px,#fdeea6 9px);color:#4a3a12;box-shadow:0 5px 12px rgba(90,60,30,.25);resize:none;font-size:1rem;line-height:1.35}#postit::placeholder{color:#7a6422;opacity:1}
-.wrap.closed #postit{min-width:190px}@media(max-width:760px){#postit{height:100px}}
+#postit{display:block;width:100%;min-height:170px;overflow:hidden;margin:2px 0 14px;padding:12px 12px 8px;border:0;border-radius:3px 3px 16px 3px;background:linear-gradient(#f7dc7c 0 9px,#fdeea6 9px);color:#4a3a12;box-shadow:0 5px 12px rgba(90,60,30,.25);resize:none;font-size:1rem;line-height:1.35}#postit::placeholder{color:#7a6422;opacity:1}
+.wrap.closed #postit{min-width:190px}@media(max-width:760px){#postit{min-height:140px}}
 </style>
 </head><body>
 <div class="wrap" id="wrap">
@@ -206,7 +206,7 @@ function view(){const foco=document.activeElement;if(tab==='ajustes'&&foco?.id==
 function side(){notas();const p=ordenar('hoy',pending(),x=>x[0].id+'|'+x[1]),tm=tocan(),now=Date.now(),vis=p.filter(x=>!(x[0].snooze>now));
  document.title=(vis.length+tm.length?`(${vis.length+tm.length}) `:'')+'Pisando firme';
  $('#wrap').classList.toggle('closed',!open);
- if(document.activeElement!==$('#postit')&&!porGuardar.has('postit'))$('#postit').value=items.find(i=>i.id==='postit')?.n||'';
+ if(document.activeElement!==$('#postit')&&!porGuardar.has('postit'))$('#postit').value=items.find(i=>i.id==='postit')?.n||'';crece($('#postit'));
  $('#side').innerHTML=btn('side',`Avisos (${vis.length+tm.length})`,'')+(open?(tm.map(m=>`<div class="item late"><b>Enviar ${nombreMes(m).toLowerCase()} a la gestoría</b><br><small>Chamberí. Fecha de envío: ${nice(envio(m))}</small><div>${btn('mes','Abrir','',m)}</div></div>`).join('')+(vis.map(([a,s])=>`<div class="item ${s<iso(new Date())?'late':s>iso(new Date())?'':'hoy'}"><b>${esc(a.t)}</b><br><small>${s>iso(new Date())?faltan(s)+': ':''}${nice(s)}</small> ${deQue(a)}<div>${btn('done',a.tipo==='info'?'Visto':'Hecho',a.id,s)} ${btn('later','En 1 hora',a.id)} ${btn('tom','Mañana',a.id)}</div></div>`).join('')||(tm.length?'':'<p><small>No hay avisos ahora.</small></p>'))):'')}
 function render(){if(drag)return;$('#q').hidden=$('#lado').hidden=$('#notas').hidden=!st.code;$('#wrap').classList.toggle('solo',!st.code);$('#tuerca').hidden=!st.code;$('#tuerca').setAttribute('aria-pressed',tab==='ajustes');cabecera();$('#nav').innerHTML=!st.code?'':Object.entries(TABS).map(([k,v])=>btn('tab',k==='rev'&&of(k).length?v+' ('+of(k).length+')':v,k,'',k===tab?'on':'')).join('');side();view();if($('#dlg').open)repinta?.()}
 // Todo se guarda primero en este dispositivo y luego se sube cifrado con tu codigo: el servidor no puede leerlo.
@@ -346,9 +346,10 @@ function guardaEscrito(){clearTimeout(escT);if(!porGuardar.size)return;const l=[
  for(const [id,n] of l){const y=items.find(i=>i.id===id);if(!y&&!LIBRES.includes(id))continue;const {id:_,...x}=y||{k:'bloc'};st.items[id]={u:Math.max(Date.now(),(st.items[id]?.u||0)+1),r:{...x,n}};st.dirty[id]=1}
  build();if(persist()){if($('#blocs'))$('#blocs').textContent='Guardado';sync()}}
 const suId=e=>LIBRES.includes(e.id)?e.id:e.dataset?.np;
-document.addEventListener('input',e=>{const id=suId(e.target);if(!id)return;porGuardar.set(id,e.target.value);if(id==='bloc')$('#blocs').textContent='';else crece(e.target);clearTimeout(escT);escT=setTimeout(guardaEscrito,700)});
+document.addEventListener('input',e=>{const id=suId(e.target);if(!id)return;porGuardar.set(id,e.target.value);if(id==='bloc'){if($('#blocs'))$('#blocs').textContent=''}else crece(e.target);clearTimeout(escT);escT=setTimeout(guardaEscrito,700)});
 document.addEventListener('change',e=>{if(suId(e.target))guardaEscrito()});addEventListener('pagehide',guardaEscrito);
-addEventListener('resize',()=>document.querySelectorAll('[data-np]').forEach(crece));
+document.fonts?.ready.then(()=>crece($('#postit')));
+addEventListener('resize',()=>document.querySelectorAll('[data-np],#postit').forEach(crece));
 
 // ---------- Descargar los precios: PDF, Excel e imagen, hechos aquí mismo ----------
 let conNotas=false,bajaSo=false;
