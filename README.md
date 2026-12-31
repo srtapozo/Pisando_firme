@@ -9,6 +9,8 @@ Guía de clínica: agenda con avisos, protocolos, precios, contactos y dudas por
 - Ajustes tiene un recuadro de notas libre (`bloc`), que se guarda solo.
 - Sanidad (`papel`): cada papel puede tener varios recordatorios. Son tareas (`aviso`) con `papel` y `antes` (días de antelación): salen en Hoy, el calendario y Avisos. Si se borra el papel, se borran con él.
 - Precios: «Igual» (`ig`) enseña el mismo precio en las dos clínicas sin borrar el otro. Clínicas (`clin`) va aparte de Contactos (`conta`).
+- Precios tiene dos lados: Ambas y Chamberí (`so`: solo se hace allí; Chamberí es la primera columna, `a`). El buscador mira en los dos. La descarga pregunta: Ambas son todos los servicios; Solo Chamberí, todo lo que se hace allí.
+- El post-it de encima de Avisos es `postit`.
 - Las notas de cada precio se escriben en su columna (campo `n`). «Descargar» crea el PDF, el Excel y la imagen en el propio navegador, sin librerías; las notas salen solo si se marca. Precios tiene su propio buscador (`filtraP`): esconde filas, no cambia lo que se descarga.
 - La cabecera cambia con la hora (`escena`). Sus acuarelas (`img/`) se pintan con `tools/pintar.js`. La persiana de Retiro sube al terminar el Inicio y baja con el Cierre.
 - Registros sin ficha: `guias` (qué protocolo sigue cada paso a paso), `curso` (el que está a medias), `chk` (los terminados), `paso`, `mes` y `cfgmes` (cuadre de Chamberí) y `ord` (orden a mano).
